@@ -401,7 +401,8 @@ html{color-scheme:light}
 .kt-input input{flex:1;border:1px solid var(--line);border-radius:999px;padding:9px 12px;font-size:.88rem;outline:none;background:#fff;color:#111}
 .kt-input input:focus{border-color:#16a34a}
 .kt-input button{background:#16a34a;color:#fff;border:none;border-radius:999px;padding:9px 14px;font-weight:700;cursor:pointer}
-@media (max-width:640px){.kt-fab{bottom:70px}.kt-panel{bottom:134px}}
+@media (max-width:640px){.kt-fab{bottom:70px}.kt-panel{bottom:134px}.kt-fab-label{bottom:134px}}
+.kt-fab-label{position:fixed;right:14px;bottom:140px;z-index:90;background:#fff;color:#15803d;border:1px solid #16a34a;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap;cursor:pointer}
 
 </style>
 </head>
@@ -633,6 +634,7 @@ html{color-scheme:light}
 
 <a class="fab-wa" href="https://wa.me/923096929813?text=Assalam-o-Alaikum%20Kashif%20Traders%2C%20I%20want%20to%20ask%20about%20a%20product." target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.7 1.2 1.6 1.9 1.1.9 2 1.2 2.3 1.3.3.1.5.1.6-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .6-.2 1.2Z"/></svg></a>
 
+<span class="kt-fab-label" id="ktFabLabel">AI Assistant</span>
 <button class="kt-fab" id="ktFab" aria-label="Ask Kashif Traders assistant"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/></svg></button>
 <div class="kt-panel" id="ktPanel" aria-label="Kashif Traders assistant chat">
   <div class="kt-head"><span class="kt-av">🤖</span><span><b>Kashif Traders Assistant</b><small>Ask about products, prices &amp; orders</small></span><button id="ktClose" aria-label="Close chat">×</button></div>
@@ -1107,6 +1109,7 @@ fetchRate();
     input.value = "";
     setTimeout(function(){ addMsg(answer(q), "bot"); }, 250);
   }
+  document.getElementById("ktFabLabel").addEventListener("click", function(){ document.getElementById("ktFab").click(); });
   document.getElementById("ktFab").addEventListener("click", function(){
     panel.classList.toggle("open");
     if(panel.classList.contains("open") && !body.hasChildNodes()){
