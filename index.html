@@ -112,6 +112,7 @@ body.scrolled .hbtn{padding:4px 6px}
 .catnav button.active{background:transparent;color:#16a34a;border-color:#16a34a}
 .catnav button:hover{border-color:var(--orange);color:var(--orange)}
 .catnav button.active:hover{color:#fff}
+.catnav button .cnt,.side-menu .side-links button .cnt{font-size:.8em;opacity:.7;font-weight:600}
 
 /* hero */
 .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy3) 60%,#16a34a 100%);color:#fff}
@@ -905,8 +906,8 @@ var currentModal = null;
 /* ---------- Category nav + grid ---------- */
 function renderCats(){
   var nav = document.getElementById("catNav");
-  var html = '<button data-cat="all" class="' + (activeCat==="all"?"active":"") + '">All Products</button>';
-  CATEGORIES.forEach(function(c){ html += '<button data-cat="' + c.id + '" class="' + (activeCat===c.id?"active":"") + '">' + c.name + '</button>'; });
+  var html = '<button data-cat="all" class="' + (activeCat==="all"?"active":"") + '">All Products <span class="cnt">(' + PRODUCTS.length + ')</span></button>';
+  CATEGORIES.forEach(function(c){ var n = PRODUCTS.filter(function(p){ return p.cat===c.id; }).length; html += '<button data-cat="' + c.id + '" class="' + (activeCat===c.id?"active":"") + '">' + c.name + ' <span class="cnt">(' + n + ')</span></button>'; });
   nav.innerHTML = html;
   var grid = document.getElementById("catGrid");
   grid.innerHTML = CATEGORIES.map(function(c){
@@ -914,7 +915,7 @@ function renderCats(){
     return '<button class="cat-card" data-cat="' + c.id + '"><span class="cat-ic">' + c.icon + '</span><span><h3>' + c.name + '</h3><p>' + c.desc + '</p><span class="cnt">' + n + ' products →</span></span></button>';
   }).join("");
   document.getElementById("footCats").innerHTML = CATEGORIES.map(function(c){ return '<li><a href="#products" data-cat-link="' + c.id + '">' + c.name + '</a></li>'; }).join("");
-  document.getElementById("sideLinks").innerHTML = '<div class="side-head">Shop</div><button data-cat="all" class="' + (activeCat==="all"?"active":"") + '">All Products</button>' + CATEGORIES.map(function(c){ return '<button data-cat="' + c.id + '" class="' + (activeCat===c.id?"active":"") + '">' + c.name + '</button>'; }).join("") + '<div class="side-head">Help</div><a href="#categories">Shop by Category</a><a href="#how">How to Order</a><a href="#faq">FAQs</a><a href="#contact">Contact Us</a>';
+  document.getElementById("sideLinks").innerHTML = '<div class="side-head">Shop</div><button data-cat="all" class="' + (activeCat==="all"?"active":"") + '">All Products <span class="cnt">(' + PRODUCTS.length + ')</span></button>' + CATEGORIES.map(function(c){ var n = PRODUCTS.filter(function(p){ return p.cat===c.id; }).length; return '<button data-cat="' + c.id + '" class="' + (activeCat===c.id?"active":"") + '">' + c.name + ' <span class="cnt">(' + n + ')</span></button>'; }).join("") + '<div class="side-head">Help</div><a href="#categories">Shop by Category</a><a href="#how">How to Order</a><a href="#faq">FAQs</a><a href="#contact">Contact Us</a>';
   bindCatControls();
 }
 function bindCatControls(){
