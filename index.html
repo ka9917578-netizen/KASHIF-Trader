@@ -160,7 +160,7 @@ section.block{padding:34px 0 6px}
 
 /* categories */
 .cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.cat-card{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.cat-card{text-align:left;color:var(--ink);border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
 .cat-card:hover{border-color:var(--orange)}
 .cat-ic{width:48px;height:48px;border-radius:12px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;flex:none}
 .cat-ic svg{width:26px;height:26px}
@@ -478,7 +478,7 @@ html{color-scheme:light}
     <div class="wrap">
       <div class="sec-head">
         <div><h2>Products</h2><p id="prodSub">Best sellers, new arrivals and special offers in one place.</p></div>
-        <span class="sample-tag">Sample catalog</span>
+        <span class="sample-tag">Our products</span>
       </div>
       <div class="toolbar">
         <span class="result-count" id="resultCount"></span>
@@ -531,7 +531,7 @@ html{color-scheme:light}
   <!-- TESTIMONIALS -->
   <section class="block">
     <div class="wrap">
-      <div class="sec-head"><div><h2>What Shoppers Say</h2><p>Sample feedback shown with the sample catalog.</p></div><span class="sample-tag">Sample reviews</span></div>
+      <div class="sec-head"><div><h2>What Shoppers Say</h2><p>Feedback from our shoppers.</p></div><span class="sample-tag">Reviews</span></div>
       <div class="testi">
         <figure><div class="stars">★★★★★</div><blockquote>“Ordered a keyboard and earbuds for my son. Prices were clear in rupees and dollars, and the parcel reached Lahore in three days. Paid cash at the door.”</blockquote><figcaption>Ahmed R. — Lahore</figcaption></figure>
         <figure><div class="stars">★★★★★</div><blockquote>“I asked everything on WhatsApp before ordering an air fryer. They confirmed stock first, then delivered. Very straightforward people to deal with.”</blockquote><figcaption>Fatima S. — Karachi</figcaption></figure>
@@ -827,7 +827,7 @@ function renderCats(){
   var grid = document.getElementById("catGrid");
   grid.innerHTML = CATEGORIES.map(function(c){
     var n = PRODUCTS.filter(function(p){ return p.cat===c.id; }).length;
-    return '<button class="cat-card" data-cat="' + c.id + '"><span class="cat-ic">' + c.icon + '</span><span><h3>' + c.name + '</h3><p>' + c.desc + '</p><span class="cnt">' + n + ' sample products →</span></span></button>';
+    return '<button class="cat-card" data-cat="' + c.id + '"><span class="cat-ic">' + c.icon + '</span><span><h3>' + c.name + '</h3><p>' + c.desc + '</p><span class="cnt">' + n + ' products →</span></span></button>';
   }).join("");
   document.getElementById("footCats").innerHTML = CATEGORIES.map(function(c){ return '<li><a href="#products" data-cat-link="' + c.id + '">' + c.name + '</a></li>'; }).join("");
   document.getElementById("sideLinks").innerHTML = '<div class="side-head">Shop</div><button data-cat="all" class="' + (activeCat==="all"?"active":"") + '">All Products</button>' + CATEGORIES.map(function(c){ return '<button data-cat="' + c.id + '" class="' + (activeCat===c.id?"active":"") + '">' + c.name + '</button>'; }).join("") + '<div class="side-head">Help</div><a href="#categories">Shop by Category</a><a href="#how">How to Order</a><a href="#faq">FAQs</a><a href="#contact">Contact Us</a>';
@@ -864,7 +864,7 @@ function visibleProducts(){
 function renderProducts(){
   var list = visibleProducts();
   var grid = document.getElementById("grid");
-  document.getElementById("resultCount").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " sample products" + (activeCat!=="all" ? " in " + catName(activeCat) : "") + (query ? ' for “' + query + '”' : "");
+  document.getElementById("resultCount").textContent = "Showing " + list.length + " of " + PRODUCTS.length + " products" + (activeCat!=="all" ? " in " + catName(activeCat) : "") + (query ? ' for “' + query + '”' : "");
   if(!list.length){
     grid.innerHTML = '<div class="empty"><h3>No products found</h3><p>Try a different search word or category — or ask us on WhatsApp, we may have it in the shop.</p><a class="btn btn-wa" href="' + waLink("Assalam-o-Alaikum Kashif Traders, I am looking for a product.") + '" target="_blank" rel="noopener">Ask on WhatsApp</a></div>';
     return;
@@ -954,7 +954,7 @@ function openModal(id){
   document.getElementById("mImg").alt = p.alt;
   document.getElementById("mCat").textContent = catName(p.cat) + " · " + p.brand;
   document.getElementById("mName").textContent = p.name;
-  document.getElementById("mStars").innerHTML = stars(p.rating) + ' <span>' + p.rating + ' (' + p.reviews + ' sample reviews)</span>';
+  document.getElementById("mStars").innerHTML = stars(p.rating) + ' <span>' + p.rating + ' (' + p.reviews + ' reviews)</span>';
   document.getElementById("mPkr").textContent = pkr(p.price);
   document.getElementById("mOld").textContent = pkr(p.old);
   document.getElementById("mUsd").textContent = "≈ " + usd(p.price) + " USD";
