@@ -1164,6 +1164,7 @@ fetchRate();
     var t = toks(q);
     if(!q) return "Kuch likhein — jaise “lawn suit”, “5000 se kam”, ya “payment methods”.";
     if(/salam|assalam|aoa|hello|^hi\b|hey|good morning|good evening/.test(lq)) return "Wa-Alaikum-Assalam! 👋 Main Kashif Traders Assistant hun. Aap product, price, stock ya order ke baare mein pooch sakte hain — jaise “Maria.B lawn suit” ya “5000 se kam suits”.";
+    if(/\bchips?\b/.test(lq) || /^\s*(options?|help|madad|menu|choices?|kya kar sakte ho|what can you do)\s*$/.test(lq)) return "Main ye sab kar sakta hun — neeche diye gaye buttons mein se kisi ek par tap karein:\n• Lawn suits — lawn ke suits dekhein\n• Under Rs 5,000 — saste products\n• Payment methods — COD, JazzCash, Easypaisa, Bank Transfer\n• How to order — order ka tareeqa\nYa kisi product ka naam likhein, jaise “Maria.B lawn suit” ya “headphones”.";
     if(/jazzcash|easypaisa|bank transfer|\bcod\b|cash on delivery|payment|pay|ad[a?]aigi|paise/.test(lq)) return "Payment methods (manual only):\n• Cash on Delivery (COD)\n• JazzCash\n• Easypaisa\n• Bank Transfer\nJazzCash / Easypaisa / Bank Transfer par hum WhatsApp par account details dete hain — aap manually pay karein aur screenshot bhej dein. Is page par online card payment nahi hoti." + waBtn("Assalam-o-Alaikum Kashif Traders, I want to ask about payment methods.");
     if(/deliver|shipping|parcel|kab aye|kitne din|delivery/.test(lq)) return "Delivery poore Pakistan mein hoti hai. Order WhatsApp par confirm hota hai — stock, delivery time aur total hum aapko personally batate hain, phir parcel dispatch hota hai." + waBtn("Assalam-o-Alaikum Kashif Traders, I want to ask about delivery.");
     if(/how to order|kaise order|order kar|buy|kharid|place order/.test(lq)) return "Order karne ke 3 steps:\n1. Product pasand karein aur “Add to List” dabayein.\n2. “Order on WhatsApp” se apni list WhatsApp par bhej dein (naam + city likh dein).\n3. Hum stock aur total confirm karke order dispatch karte hain.";
@@ -1229,7 +1230,7 @@ fetchRate();
   document.getElementById("ktFab").addEventListener("click", function(){
     panel.classList.toggle("open");
     if(panel.classList.contains("open") && !body.hasChildNodes()){
-      addMsg("Assalam-o-Alaikum! 👋 Main Kashif Traders Assistant hun.<br>Product dhoondna ho, price poochni ho, ya order ka tareeqa — yahan likhein. Neeche chips bhi try karein.", "bot");
+      addMsg("Assalam-o-Alaikum! 👋 Main Kashif Traders Assistant hun.<br>Product dhoondna ho, price poochni ho, ya order ka tareeqa — yahan likhein. Neeche diye gaye buttons bhi try karein.", "bot");
     }
     if(panel.classList.contains("open")) input.focus();
   });
