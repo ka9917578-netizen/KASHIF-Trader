@@ -5,8 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Kashif Traders — Your One-Stop Online Shopping Store in Pakistan. Browse electronics, mobile accessories, fashion, electrical materials and home & kitchen products with prices in PKR and USD.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/webp" href="images/logo-3d.webp">
 <title>Kashif Traders — Your One-Stop Online Shopping Store</title>
+<meta property="og:title" content="Kashif Traders — Your One-Stop Online Shopping Store">
+<meta property="og:description" content="Shop electronics, mobile accessories, fashion, electrical materials and home &amp; kitchen products across Pakistan. Prices in PKR + USD. Cash on Delivery, JazzCash, Easypaisa &amp; Bank Transfer. Order on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kashif-traders.netlify.app/">
+<meta property="og:image" content="https://kashif-traders.netlify.app/images/logo-3d.webp">
+<meta property="og:image:alt" content="Kashif Traders logo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -116,6 +123,8 @@ body.scrolled .hbtn{padding:4px 6px}
 
 /* hero */
 .hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy3) 60%,#16a34a 100%);color:#fff}
+.offer-strip{background:linear-gradient(90deg,#14532d,#16a34a);color:#fff;text-align:center;font-weight:700;font-size:.92rem;padding:9px 12px}
+.offer-strip b{color:#fde68a}
 .hero .wrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding-top:34px;padding-bottom:34px}
 .hero h1{font-size:2.35rem;line-height:1.12;margin:0 0 10px;font-weight:800}
 .hero h1 em{font-style:normal;color:var(--orange2)}
@@ -440,6 +449,7 @@ html{color-scheme:light}
 .kt-fab-label{position:fixed;right:14px;bottom:140px;z-index:90;background:#fff;color:#15803d;border:1px solid #16a34a;font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap;cursor:pointer}
 
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kashif Traders","url":"https://kashif-traders.netlify.app/","logo":"https://kashif-traders.netlify.app/images/logo-3d.webp","description":"Your One-Stop Online Shopping Store in Pakistan.","contactPoint":{"@type":"ContactPoint","telephone":"+92-309-6929813","contactType":"customer service","availableLanguage":["en","ur"]},"address":{"@type":"PostalAddress","addressCountry":"PK"}}</script>
 </head>
 <body>
 
@@ -477,6 +487,7 @@ html{color-scheme:light}
 </div>
 <main id="top">
   <!-- HERO -->
+  <div class="offer-strip">🎉 <b>Winter Sale — up to 49% off</b> on selected suits &nbsp;•&nbsp; Cash on Delivery across Pakistan</div>
   <div class="hero">
     <div class="wrap">
       <div>
@@ -648,6 +659,15 @@ html{color-scheme:light}
       <details class="faq"><summary>What if my product arrives damaged?</summary><p>Message us on WhatsApp or call +92 309 6929813 with your order details and a photo. We will arrange a replacement or refund according to the return terms confirmed with your order.</p></details>
     </div>
   </section>
+  <!-- POLICIES -->
+  <section class="block" id="policies">
+    <div class="wrap">
+      <div class="sec-head"><div><h2>Our Policies</h2><p>Clear and simple — no hidden terms.</p></div></div>
+      <details class="faq"><summary>Return &amp; Refund Policy</summary><p>If your product arrives damaged or wrong, message us on WhatsApp or call +92 309 6929813 with your order details and a photo as soon as you receive it. We will arrange a replacement or refund according to the return terms confirmed with your order.</p></details>
+      <details class="faq"><summary>Privacy Policy</summary><p>This public page has no accounts and no online payment — we never ask for or store your card details. When you order on WhatsApp, your name, phone number and address are used only to confirm and deliver your order, and are never shared with anyone else.</p></details>
+      <details class="faq"><summary>Terms of Service</summary><p>All products on this page are sold by Kashif Traders only — a single-seller store for Pakistan. Prices are shown in PKR with the USD price converted at the live market rate. Payments are manual only: Cash on Delivery, JazzCash, Easypaisa and Bank Transfer. For JazzCash, Easypaisa and Bank Transfer, we share the account details on WhatsApp — you pay manually and send us the screenshot. Delivery is available across Pakistan. Shop hours: Mon–Sat, 9am–9pm PKT.</p></details>
+    </div>
+  </section>
 </main>
 
 <div class="topbar topbar-bottom">
@@ -677,6 +697,7 @@ html{color-scheme:light}
         <li><a href="#categories">Categories</a></li>
         <li><a href="#how">How to Order</a></li>
         <li><a href="#faq">FAQs</a></li>
+        <li><a href="#policies">Our Policies</a></li>
         <li><a href="#contact">Contact Us</a></li>
       </ul>
     </div>
@@ -1172,6 +1193,7 @@ fetchRate();
     if(/deliver|shipping|parcel|kab aye|kitne din|delivery/.test(lq)) return "Delivery poore Pakistan mein hoti hai. Order WhatsApp par confirm hota hai — stock, delivery time aur total hum aapko personally batate hain, phir parcel dispatch hota hai." + waBtn("Assalam-o-Alaikum Kashif Traders, I want to ask about delivery.");
     if(/how to order|kaise order|order kar|buy|kharid|place order/.test(lq)) return "Order karne ke 3 steps:\n1. Product pasand karein aur “Add to List” dabayein.\n2. “Order on WhatsApp” se apni list WhatsApp par bhej dein (naam + city likh dein).\n3. Hum stock aur total confirm karke order dispatch karte hain.";
     if(/\b(contact|call|email|timing|hours|address|location)\b|phone number|whatsapp number|mobile number|kahan/.test(lq)) return "Contact:\n• Phone / WhatsApp: +92 309 6929813\n• Email: ka9917578@gmail.com\n• Hours: Mon–Sat, 9am–9pm (PKT)\n• Delivery: across Pakistan" + waBtn("Assalam-o-Alaikum Kashif Traders, I have a question.");
+    if(/privacy|policy|policies|terms|shartein|shart/.test(lq)) return "Hamari policies:\n• Return & Refund — damage ya ghalat product par WhatsApp par photo bhej dein, replacement ya refund mil jata hai.\n• Privacy — is page par na account hai na online payment; card details hum kabhi nahi mangte.\n• Terms — sirf Kashif Traders bechta hai; payments manual (COD, JazzCash, Easypaisa, Bank Transfer).\nTafseel site par neeche 'Our Policies' mein hai.";
     if(/return|refund|damage|damaged|exchange|wapis/.test(lq)) return "Agar product damage aaye to WhatsApp ya call par order details aur photo bhej dein (+92 309 6929813). Hum return terms ke mutabiq replacement ya refund arrange karte hain.";
     if(/kitne product|how many/.test(lq)) return "Is waqt hamari public site par "+PRODUCTS.length+" products hain — kapre, electronics, mobile accessories, home & kitchen aur bohat kuch. Koi category likhein, jaise “lawn suits” ya “headphones”.";
     var m;
