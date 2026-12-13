@@ -1,0 +1,33 @@
+# Kashif Traders
+
+> Kashif Traders — Your One-Stop Online Shopping Store. A single-seller online store for Pakistan selling ladies' unstitched suits (Maria.B, Asim Jofa, Sapphire, Jazmin, Nureh and more), clothing & fashion, mobile phones & accessories, computer accessories, electrical materials, home & kitchen and electronics & gadgets. Pakistan-wide delivery, Cash on Delivery available. Prices are shown in PKR and USD.
+
+## Store
+
+- [Kashif Traders online store](https://kashif-traders.netlify.app/): Browse all products with prices in PKR/USD, stock status and WhatsApp ordering.
+- [Kashif Traders (mirror)](https://ka9917578-netizen.github.io/KASHIF-Trader/): Same store, alternate link.
+
+## Categories
+
+- Clothing & Fashion: ladies' unstitched 2-piece and 3-piece suits — lawn, dhanak, karandi and khaddar winter collections from designer brands such as Maria.B, Asim Jofa, Sapphire, Jazmin and Nureh.
+- Mobile Phones & Accessories
+- Computer Accessories
+- Electrical Materials
+- Home & Kitchen
+- Electronics & Gadgets
+
+## Ordering and payment
+
+- Order on WhatsApp: +92 309 6929813
+- Email: ka9917578@gmail.com
+- Payment methods: Cash on Delivery, JazzCash, Easypaisa, Bank Transfer (manual payment; details are shared on WhatsApp after ordering)
+- Business hours: Monday to Saturday, 9am to 9pm (Pakistan time)
+- Delivery: Pakistan-wide
+
+## Policies
+
+- [Our Policies](https://kashif-traders.netlify.app/#policies): Return & refund policy, privacy policy and terms.
+
+## Social
+
+- Instagram: https://www.instagram.com/kashiftraders.pk/
